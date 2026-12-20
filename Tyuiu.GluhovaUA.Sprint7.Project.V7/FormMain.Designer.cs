@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMain));
             menuStripMenu_GUA = new MenuStrip();
             ToolStripMenuItem = new ToolStripMenuItem();
@@ -46,6 +47,7 @@
             toolStripButtondelete_GUA = new ToolStripButton();
             toolStripSeparator2 = new ToolStripSeparator();
             toolStripButtonupdata_GUA = new ToolStripButton();
+            toolTipMarks_GUA = new ToolTip(components);
             menuStripMenu_GUA.SuspendLayout();
             toolStripKnopki_GUA.SuspendLayout();
             SuspendLayout();
@@ -112,6 +114,7 @@
             // toolStripKnopki_GUA
             // 
             toolStripKnopki_GUA.AutoSize = false;
+            toolStripKnopki_GUA.ImageScalingSize = new Size(48, 48);
             toolStripKnopki_GUA.Items.AddRange(new ToolStripItem[] { TextBoxVibor_GUA, toolStripSeparator1, toolStripButtonAdd_GUA, toolStripButtonthechange_GUA, toolStripButtondelete_GUA, toolStripSeparator2, toolStripButtonupdata_GUA });
             toolStripKnopki_GUA.Location = new Point(0, 24);
             toolStripKnopki_GUA.Name = "toolStripKnopki_GUA";
@@ -123,12 +126,12 @@
             // 
             TextBoxVibor_GUA.Items.AddRange(new object[] { "Все", "С задолженностью", "Без задолженности", "Номер подъезда", "Номер квартиры", "Общая площадь", "Полезная площадь", "Количество комнат", "Фамилия квартиросъёмщика", "Дата прописки", "Количество членов семьи", "Количество детей в семье", "Примечание" });
             TextBoxVibor_GUA.Name = "TextBoxVibor_GUA";
-            TextBoxVibor_GUA.Size = new Size(121, 38);
+            TextBoxVibor_GUA.Size = new Size(121, 49);
             // 
             // toolStripSeparator1
             // 
             toolStripSeparator1.Name = "toolStripSeparator1";
-            toolStripSeparator1.Size = new Size(6, 38);
+            toolStripSeparator1.Size = new Size(6, 49);
             // 
             // toolStripButtonAdd_GUA
             // 
@@ -137,8 +140,9 @@
             toolStripButtonAdd_GUA.Image = (Image)resources.GetObject("toolStripButtonAdd_GUA.Image");
             toolStripButtonAdd_GUA.ImageTransparentColor = Color.Magenta;
             toolStripButtonAdd_GUA.Name = "toolStripButtonAdd_GUA";
-            toolStripButtonAdd_GUA.Size = new Size(70, 32);
+            toolStripButtonAdd_GUA.Size = new Size(70, 48);
             toolStripButtonAdd_GUA.Text = "toolStripButton1";
+            toolStripButtonAdd_GUA.ToolTipText = "Добавить новую строку в таблицу";
             toolStripButtonAdd_GUA.Click += toolStripButton1_Click;
             // 
             // toolStripButtonthechange_GUA
@@ -148,8 +152,9 @@
             toolStripButtonthechange_GUA.Image = (Image)resources.GetObject("toolStripButtonthechange_GUA.Image");
             toolStripButtonthechange_GUA.ImageTransparentColor = Color.Magenta;
             toolStripButtonthechange_GUA.Name = "toolStripButtonthechange_GUA";
-            toolStripButtonthechange_GUA.Size = new Size(70, 32);
+            toolStripButtonthechange_GUA.Size = new Size(70, 48);
             toolStripButtonthechange_GUA.Text = "toolStripButton2";
+            toolStripButtonthechange_GUA.ToolTipText = "Включить или выключить режим редактирования";
             toolStripButtonthechange_GUA.Click += toolStripButtonthechange_GUA_Click;
             // 
             // toolStripButtondelete_GUA
@@ -159,14 +164,14 @@
             toolStripButtondelete_GUA.Image = (Image)resources.GetObject("toolStripButtondelete_GUA.Image");
             toolStripButtondelete_GUA.ImageTransparentColor = Color.Magenta;
             toolStripButtondelete_GUA.Name = "toolStripButtondelete_GUA";
-            toolStripButtondelete_GUA.Size = new Size(70, 32);
+            toolStripButtondelete_GUA.Size = new Size(70, 48);
             toolStripButtondelete_GUA.Text = "toolStripButton3";
             toolStripButtondelete_GUA.Click += toolStripButtondelete_GUA_Click;
             // 
             // toolStripSeparator2
             // 
             toolStripSeparator2.Name = "toolStripSeparator2";
-            toolStripSeparator2.Size = new Size(6, 38);
+            toolStripSeparator2.Size = new Size(6, 49);
             // 
             // toolStripButtonupdata_GUA
             // 
@@ -175,7 +180,7 @@
             toolStripButtonupdata_GUA.Image = (Image)resources.GetObject("toolStripButtonupdata_GUA.Image");
             toolStripButtonupdata_GUA.ImageTransparentColor = Color.Magenta;
             toolStripButtonupdata_GUA.Name = "toolStripButtonupdata_GUA";
-            toolStripButtonupdata_GUA.Size = new Size(70, 32);
+            toolStripButtonupdata_GUA.Size = new Size(70, 48);
             toolStripButtonupdata_GUA.Text = "toolStripButton4";
             toolStripButtonupdata_GUA.Click += toolStripButtonupdata_GUA_Click;
             // 
@@ -218,5 +223,6 @@
         private ToolStripButton toolStripButtondelete_GUA;
         private ToolStripSeparator toolStripSeparator2;
         private ToolStripButton toolStripButtonupdata_GUA;
+        private ToolTip toolTipMarks_GUA;
     }
 }
