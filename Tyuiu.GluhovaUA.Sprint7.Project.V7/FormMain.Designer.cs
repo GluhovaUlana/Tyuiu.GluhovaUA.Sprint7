@@ -48,8 +48,10 @@
             toolStripSeparator2 = new ToolStripSeparator();
             toolStripButtonupdata_GUA = new ToolStripButton();
             toolTipMarks_GUA = new ToolTip(components);
+            dataGridViewTable_GUA = new DataGridView();
             menuStripMenu_GUA.SuspendLayout();
             toolStripKnopki_GUA.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewTable_GUA).BeginInit();
             SuspendLayout();
             // 
             // menuStripMenu_GUA
@@ -73,6 +75,7 @@
             открытьCSVToolStripMenuItem.Name = "открытьCSVToolStripMenuItem";
             открытьCSVToolStripMenuItem.Size = new Size(180, 22);
             открытьCSVToolStripMenuItem.Text = "Открыть CSV";
+            открытьCSVToolStripMenuItem.Click += открытьCSVToolStripMenuItem_Click;
             // 
             // открытьПапкуCSVToolStripMenuItem
             // 
@@ -85,6 +88,7 @@
             сохранитьCSVToolStripMenuItem.Name = "сохранитьCSVToolStripMenuItem";
             сохранитьCSVToolStripMenuItem.Size = new Size(180, 22);
             сохранитьCSVToolStripMenuItem.Text = "Сохранить CSV";
+            сохранитьCSVToolStripMenuItem.Click += сохранитьCSVToolStripMenuItem_Click;
             // 
             // выходToolStripMenuItem
             // 
@@ -166,6 +170,7 @@
             toolStripButtondelete_GUA.Name = "toolStripButtondelete_GUA";
             toolStripButtondelete_GUA.Size = new Size(70, 48);
             toolStripButtondelete_GUA.Text = "toolStripButton3";
+            toolStripButtondelete_GUA.ToolTipText = "Удаление выбранных строк";
             toolStripButtondelete_GUA.Click += toolStripButtondelete_GUA_Click;
             // 
             // toolStripSeparator2
@@ -182,7 +187,17 @@
             toolStripButtonupdata_GUA.Name = "toolStripButtonupdata_GUA";
             toolStripButtonupdata_GUA.Size = new Size(70, 48);
             toolStripButtonupdata_GUA.Text = "toolStripButton4";
+            toolStripButtonupdata_GUA.ToolTipText = "Перезагрузить текущий CSV файл ";
             toolStripButtonupdata_GUA.Click += toolStripButtonupdata_GUA_Click;
+            // 
+            // dataGridViewTable_GUA
+            // 
+            dataGridViewTable_GUA.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dataGridViewTable_GUA.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewTable_GUA.Location = new Point(1, 98);
+            dataGridViewTable_GUA.Name = "dataGridViewTable_GUA";
+            dataGridViewTable_GUA.Size = new Size(807, 357);
+            dataGridViewTable_GUA.TabIndex = 2;
             // 
             // FormMain
             // 
@@ -190,6 +205,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(192, 192, 255);
             ClientSize = new Size(800, 450);
+            Controls.Add(dataGridViewTable_GUA);
             Controls.Add(toolStripKnopki_GUA);
             Controls.Add(menuStripMenu_GUA);
             MainMenuStrip = menuStripMenu_GUA;
@@ -200,6 +216,7 @@
             menuStripMenu_GUA.PerformLayout();
             toolStripKnopki_GUA.ResumeLayout(false);
             toolStripKnopki_GUA.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewTable_GUA).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -224,5 +241,6 @@
         private ToolStripSeparator toolStripSeparator2;
         private ToolStripButton toolStripButtonupdata_GUA;
         private ToolTip toolTipMarks_GUA;
+        private DataGridView dataGridViewTable_GUA;
     }
 }
