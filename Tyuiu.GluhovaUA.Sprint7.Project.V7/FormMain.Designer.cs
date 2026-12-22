@@ -82,6 +82,7 @@
             открытьПапкуCSVToolStripMenuItem.Name = "открытьПапкуCSVToolStripMenuItem";
             открытьПапкуCSVToolStripMenuItem.Size = new Size(180, 22);
             открытьПапкуCSVToolStripMenuItem.Text = "Открыть папку CSV";
+            открытьПапкуCSVToolStripMenuItem.Click += открытьПапкуCSVToolStripMenuItem_Click;
             // 
             // сохранитьCSVToolStripMenuItem
             // 
@@ -95,6 +96,7 @@
             выходToolStripMenuItem.Name = "выходToolStripMenuItem";
             выходToolStripMenuItem.Size = new Size(180, 22);
             выходToolStripMenuItem.Text = "Выход";
+            выходToolStripMenuItem.Click += выходToolStripMenuItem_Click;
             // 
             // справкаToolStripMenuItem
             // 
@@ -194,9 +196,9 @@
             // 
             dataGridViewTable_GUA.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dataGridViewTable_GUA.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewTable_GUA.Location = new Point(1, 98);
+            dataGridViewTable_GUA.Location = new Point(1, 87);
             dataGridViewTable_GUA.Name = "dataGridViewTable_GUA";
-            dataGridViewTable_GUA.Size = new Size(807, 357);
+            dataGridViewTable_GUA.Size = new Size(807, 368);
             dataGridViewTable_GUA.TabIndex = 2;
             // 
             // FormMain
