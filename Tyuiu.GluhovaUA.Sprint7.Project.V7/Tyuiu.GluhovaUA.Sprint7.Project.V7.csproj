@@ -31,6 +31,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="WinForms.DataVisualization" Version="1.10.2" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Tyuiu.GluhovaUA.Sprint7.Project.V7.Lib\Tyuiu.GluhovaUA.Sprint7.Project.V7.Lib.csproj" />
   </ItemGroup>
 

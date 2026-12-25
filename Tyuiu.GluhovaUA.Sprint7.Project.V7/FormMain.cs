@@ -1,7 +1,8 @@
-﻿using Tyuiu.GluhovaUA.Sprint7.Project.V7.Lib;
-using System;
-using System.Windows.Forms;
+﻿using System;
 using System.IO;
+using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
+using Tyuiu.GluhovaUA.Sprint7.Project.V7.Lib;
 namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
 {
     public partial class FormMain : Form
@@ -27,15 +28,13 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
             dataGridViewTable_GUA.Columns[9].Name = "Задолженность";
             dataGridViewTable_GUA.Columns[10].Name = "Примечание";
             dataGridViewTable_GUA.AllowUserToAddRows = false;
-            // это для подъездов
+            // это для подъездов - ПРОБНЫЙ МЕТОД, НЕ ПОНРАВИЛОСЬ!!!
             comboBoxEntranceNumber_GUA.Items.Clear();
             comboBoxEntranceNumber_GUA.Items.Add("Все");
             comboBoxEntranceNumber_GUA.Items.Add("1");
             comboBoxEntranceNumber_GUA.Items.Add("2");
             comboBoxEntranceNumber_GUA.Items.Add("3");
             comboBoxEntranceNumber_GUA.SelectedIndex = 0;
-
-
         }
 
         private void toolStripButton1_Click(object sender, EventArgs e)
@@ -57,14 +56,11 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
             if (dataGridViewTable_GUA.ReadOnly == false)
             {
                 dataGridViewTable_GUA.ReadOnly = true;
-
-
             }
-            // разрешаем редактировать
+            // властью, данной мне, я разрешаю редактирование
             else
             {
                 dataGridViewTable_GUA.ReadOnly = false;
-
             }
         }
 
@@ -82,7 +78,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
 
             if (answer == DialogResult.Yes)
             {
-                // идём с конца, чтобы индексы не сбивались
+                // идём с конца, чтобы индексы не сбивались. вредные
                 for (int i = dataGridViewTable_GUA.SelectedRows.Count - 1; i >= 0; i--)
                 {
                     int rowIndex = dataGridViewTable_GUA.SelectedRows[i].Index;
@@ -93,7 +89,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
 
         private void toolStripButtonupdata_GUA_Click(object sender, EventArgs e)
         {
-            // проверяем есть ли этот файл
+            // проверяем есть ли этот файл вообще
             if (currentFilePath_GUA == "")
             {
                 MessageBox.Show("Сначала откройте файл!");
@@ -127,8 +123,6 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
             System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
 
             OpenFileDialog dialog = new OpenFileDialog();
-            dialog.Filter = "CSV файлы (*.csv)|*.csv";
-
             if (dialog.ShowDialog() == DialogResult.OK)
             {
                 currentFilePath_GUA = dialog.FileName;
@@ -136,7 +130,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                 dataGridViewTable_GUA.Rows.Clear();
 
                 // UTF-8 не поддерживает кирилицу, так как считается устаревшей, подключается отдельно
-                // в таблице без этого вместо русских букв появлялись символы
+                // в таблице без этого вместо русских букв появлялись символы. это странно
                 string[] lines = File.ReadAllLines(currentFilePath_GUA, System.Text.Encoding.GetEncoding("windows-1251"));
 
                 for (int i = 1; i < lines.Length; i++)
@@ -144,7 +138,6 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                     if (lines[i].Trim() == "") continue;
 
                     string[] parts = lines[i].Split(';');
-
                     string[] row = new string[11];
                     for (int j = 0; j < 11; j++)
                     {
@@ -153,7 +146,8 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
 
                     dataGridViewTable_GUA.Rows.Add(row);
                 }
-                // Заполняем ComboBox номерами квартир
+
+                // заполняем ComboBox номерами квартир
                 comboBoxApartmentNumber_GUA.Items.Clear();
                 comboBoxApartmentNumber_GUA.Items.Add("Все");
 
@@ -175,7 +169,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                 comboBoxSquare_GUA.Items.Clear();
                 comboBoxSquare_GUA.Items.Add("Все");
 
-                // Собираем уникальные значения из столбца 2 (Общая площадь)
+                // собираем уникальные значения из столбца 2 (Общая площадь)
                 for (int i = 0; i < dataGridViewTable_GUA.Rows.Count; i++)
                 {
                     string area = "";
@@ -188,13 +182,13 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                         comboBoxSquare_GUA.Items.Add(area);
                     }
                 }
-
                 comboBoxSquare_GUA.SelectedIndex = 0;
-                // Заполняем ComboBox значениями полезной площади
+
+                // заполняем ComboBox значениями полезной площади (что только не придумают...)
                 comboBoxUsableArea_GUA.Items.Clear();
                 comboBoxUsableArea_GUA.Items.Add("Все");
 
-                // Собираем уникальные значения из столбца 3 (Полезная площадь)
+                // собираем уникальные значения из столбца 3 (Полезная площадь)
                 for (int i = 0; i < dataGridViewTable_GUA.Rows.Count; i++)
                 {
                     string area = "";
@@ -207,8 +201,8 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                         comboBoxUsableArea_GUA.Items.Add(area);
                     }
                 }
-
                 comboBoxUsableArea_GUA.SelectedIndex = 0;
+
                 // Заполняем ComboBox количеством комнат
                 comboBoxthenumberofrooms_GUA.Items.Clear();
                 comboBoxthenumberofrooms_GUA.Items.Add("Все");
@@ -226,14 +220,13 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                         comboBoxthenumberofrooms_GUA.Items.Add(rooms);
                     }
                 }
-
                 comboBoxthenumberofrooms_GUA.SelectedIndex = 0;
 
-                // Заполняем ComboBox фамилиями
+                // заполняем ComboBox фамилиями
                 comboBoxsurname_GUA.Items.Clear();
                 comboBoxsurname_GUA.Items.Add("Все");
 
-                // Собираем уникальные фамилии из столбца 5 (Фамилия)
+                // собираем уникальные фамилии из столбца 5 (Фамилия)
                 for (int i = 0; i < dataGridViewTable_GUA.Rows.Count; i++)
                 {
                     string surname = "";
@@ -246,13 +239,32 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                         comboBoxsurname_GUA.Items.Add(surname);
                     }
                 }
-
                 comboBoxsurname_GUA.SelectedIndex = 0;
-                // Заполняем ComboBox датами прописки
+
+                // заполняем ComboBox датами прописки
                 comboBoxdateofregistration_GUA.Items.Clear();
                 comboBoxdateofregistration_GUA.Items.Add("Все");
 
-                // Собираем уникальные даты из столбца 6 (Дата прописки)
+                // собираем уникальные даты из столбца 6 (Дата прописки)
+                for (int i = 0; i < dataGridViewTable_GUA.Rows.Count; i++)
+                {
+                    string date = "";
+
+                    if (dataGridViewTable_GUA.Rows[i].Cells[6].Value != null)
+                        date = dataGridViewTable_GUA.Rows[i].Cells[6].Value.ToString().Trim();
+
+                    if (date != "" && !comboBoxdateofregistration_GUA.Items.Contains(date))
+                    {
+                        comboBoxdateofregistration_GUA.Items.Add(date);
+                    }
+                }
+                comboBoxdateofregistration_GUA.SelectedIndex = 0;
+
+                // заполняем ComboBox датами прописки
+                comboBoxdateofregistration_GUA.Items.Clear();
+                comboBoxdateofregistration_GUA.Items.Add("Все");
+
+                // собираем уникальные даты из столбца 6 (Дата прописки)
                 for (int i = 0; i < dataGridViewTable_GUA.Rows.Count; i++)
                 {
                     string date = "";
@@ -267,26 +279,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                 }
 
                 comboBoxdateofregistration_GUA.SelectedIndex = 0;
-                // Заполняем ComboBox датами прописки
-                comboBoxdateofregistration_GUA.Items.Clear();
-                comboBoxdateofregistration_GUA.Items.Add("Все");
-
-                // Собираем уникальные даты из столбца 6 (Дата прописки)
-                for (int i = 0; i < dataGridViewTable_GUA.Rows.Count; i++)
-                {
-                    string date = "";
-
-                    if (dataGridViewTable_GUA.Rows[i].Cells[6].Value != null)
-                        date = dataGridViewTable_GUA.Rows[i].Cells[6].Value.ToString().Trim();
-
-                    if (date != "" && !comboBoxdateofregistration_GUA.Items.Contains(date))
-                    {
-                        comboBoxdateofregistration_GUA.Items.Add(date);
-                    }
-                }
-
-                comboBoxdateofregistration_GUA.SelectedIndex = 0;
-                // === Количество членов семьи (столбец 7) ===
+                // заполняем ComboBox количество членов семьи (столбец 7) 
                 comboBoxNumberofFamilyMembers_GUA.Items.Clear();
                 comboBoxNumberofFamilyMembers_GUA.Items.Add("Все");
 
@@ -301,7 +294,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                 }
                 comboBoxNumberofFamilyMembers_GUA.SelectedIndex = 0;
 
-                // === Количество детей (столбец 8) ===
+                // заполняем ComboBox количество детей (столбец 8) 
                 comboBoxNumberofChildren_GUA.Items.Clear();
                 comboBoxNumberofChildren_GUA.Items.Add("Все");
 
@@ -316,7 +309,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                 }
                 comboBoxNumberofChildren_GUA.SelectedIndex = 0;
 
-                // === Задолженность (столбец 9) ===
+                // заполняем ComboBox задолженность (столбец 9) 
                 comboBoxDebt_GUA.Items.Clear();
                 comboBoxDebt_GUA.Items.Add("Все");
 
@@ -331,7 +324,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                 }
                 comboBoxDebt_GUA.SelectedIndex = 0;
 
-                // === Примечание (столбец 10) ===
+                // заполняем ComboBox примечание (столбец 10)
                 comboBoxNote_GUA.Items.Clear();
                 comboBoxNote_GUA.Items.Add("Все");
 
@@ -345,18 +338,13 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                         comboBoxNote_GUA.Items.Add(value);
                 }
                 comboBoxNote_GUA.SelectedIndex = 0;
-
-
-
             }
         }
 
         private void сохранитьCSVToolStripMenuItem_Click(object sender, EventArgs e)
         {
             SaveFileDialog dialog = new SaveFileDialog();
-            dialog.Filter = "CSV файлы (*.csv)|*.csv";
             dialog.Title = "Сохранить как CSV";
-
             if (dialog.ShowDialog() == DialogResult.OK)
             {
                 string text = "НомерПодъезда;НомерКвартиры;ОбщаяПлощадь;ПолезнаяПлощадь;КоличествоКомнат;Фамилия;ДатаПрописки;ЧленыСемьи;Дети;Задолженность;Примечание\n";
@@ -381,14 +369,10 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                             line = line + ";";
                         }
                     }
-
                     text = text + line + "\n";
                 }
-
                 File.WriteAllText(dialog.FileName, text, System.Text.Encoding.UTF8);
-
                 currentFilePath_GUA = dialog.FileName;
-
                 MessageBox.Show("Файл сохранён!");
             }
 
@@ -450,7 +434,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
 
         private void выходToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            this.Close();
+            this.Close(); // моя любимая кнопка
         }
 
         private void TextBoxVibor_GUA_Click(object sender, EventArgs e)
@@ -461,7 +445,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
         private void оПрограммеToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
-            // Создание окошка
+            // создаю окошка
             Form about = new Form();
             about.Text = "О программе";
             about.Size = new Size(450, 220);
@@ -470,7 +454,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
             about.MaximizeBox = false;
             about.MinimizeBox = false;
 
-            // Вставка картинки
+            // вставляю картинки
             PictureBox pic = new PictureBox();
             pic.Image = Image.FromFile(@"C:\Users\Ульяна\Desktop\картинки\ua.jpg");
             pic.SizeMode = PictureBoxSizeMode.Zoom;
@@ -478,7 +462,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
             pic.Size = new Size(100, 120);
             about.Controls.Add(pic);
 
-            // Текст для окошка
+            // текст для окошка
             Label lbl = new Label();
             lbl.Text = "Задание выполнила Глухова Ульяна Александровна,\n" +
                 "группа ПИН6-26-1\n\n" +
@@ -526,13 +510,12 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                 return;
             }
 
-            // Текст для поиска
+            // текст для поиска
             string search = textBoxSearch_GUA.Text.Trim().ToLower();
 
             for (int i = dataGridViewTable_GUA.Rows.Count - 1; i >= 0; i--)
             {
                 bool found = false;
-
                 for (int j = 0; j < 11; j++)
                 {
                     string cellText = "";
@@ -546,7 +529,6 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                         break;
                     }
                 }
-
                 if (!found)
                 {
                     dataGridViewTable_GUA.Rows.RemoveAt(i);
@@ -579,7 +561,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
 
             if (comboBoxEntranceNumber_GUA.SelectedIndex == 0)
             {
-                return;
+                return; // это выход из метода. тоже любимая функция
             }
 
             // фильтруем по выбранному подъезду
@@ -606,7 +588,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            // Перечитываем файл, чтобы вернуть все строки
+            // перечитываем файл, чтобы вернуть все строки
             if (currentFilePath_GUA != "")
             {
                 dataGridViewTable_GUA.Rows.Clear();
@@ -626,14 +608,12 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                     dataGridViewTable_GUA.Rows.Add(row);
                 }
             }
-
-            // Если выбрано "Все" — выходим
             if (comboBoxSquare_GUA.SelectedIndex == 0)
             {
                 return;
             }
 
-            // Фильтруем по выбранной общей площади (столбец 2)
+            // фильтруем по выбранной общей площади (столбец 2)
             string selected = comboBoxSquare_GUA.SelectedItem.ToString();
 
             for (int i = dataGridViewTable_GUA.Rows.Count - 1; i >= 0; i--)
@@ -657,7 +637,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
 
         private void comboBox1_SelectedIndexChanged_1(object sender, EventArgs e)
         {
-            // Перечитываем файл, чтобы вернуть все строки
+            // перечитываем файл, чтобы вернуть все строки
             if (currentFilePath_GUA != "")
             {
                 dataGridViewTable_GUA.Rows.Clear();
@@ -677,14 +657,12 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                     dataGridViewTable_GUA.Rows.Add(row);
                 }
             }
-
-            // Если выбрано "Все" — выходим
             if (comboBoxsurname_GUA.SelectedIndex == 0)
             {
                 return;
             }
 
-            // Фильтруем по выбранной фамилии (столбец 5)
+            // фильтруем по выбранной фамилии (столбец 5)
             string selected = comboBoxsurname_GUA.SelectedItem.ToString();
 
             for (int i = dataGridViewTable_GUA.Rows.Count - 1; i >= 0; i--)
@@ -752,7 +730,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
 
         private void comboBoxUsableArea_GUA_SelectedIndexChanged(object sender, EventArgs e)
         {
-            // Перечитываем файл, чтобы вернуть все строки
+            // перечитываем файл, чтобы вернуть все строки
             if (currentFilePath_GUA != "")
             {
                 dataGridViewTable_GUA.Rows.Clear();
@@ -772,14 +750,12 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                     dataGridViewTable_GUA.Rows.Add(row);
                 }
             }
-
-            // Если выбрано "Все" — выходим
             if (comboBoxUsableArea_GUA.SelectedIndex == 0)
             {
                 return;
             }
 
-            // Фильтруем по выбранной полезной площади (столбец 3)
+            // фильтруем по выбранной полезной площади (столбец 3)
             string selected = comboBoxUsableArea_GUA.SelectedItem.ToString();
 
             for (int i = dataGridViewTable_GUA.Rows.Count - 1; i >= 0; i--)
@@ -798,7 +774,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
 
         private void comboBoxthenumberofrooms_GUA_SelectedIndexChanged(object sender, EventArgs e)
         {
-            // Перечитываем файл, чтобы вернуть все строки
+            // перечитываем файл, чтобы вернуть все строки
             if (currentFilePath_GUA != "")
             {
                 dataGridViewTable_GUA.Rows.Clear();
@@ -818,14 +794,12 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                     dataGridViewTable_GUA.Rows.Add(row);
                 }
             }
-
-            // Если выбрано "Все" — выходим
             if (comboBoxthenumberofrooms_GUA.SelectedIndex == 0)
             {
                 return;
             }
 
-            // Фильтруем по выбранному количеству комнат (столбец 4)
+            // фильтруем по выбранному количеству комнат (столбец 4)
             string selected = comboBoxthenumberofrooms_GUA.SelectedItem.ToString();
 
             for (int i = dataGridViewTable_GUA.Rows.Count - 1; i >= 0; i--)
@@ -844,7 +818,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
 
         private void comboBoxdateofregistration_GUA_SelectedIndexChanged(object sender, EventArgs e)
         {
-            // Перечитываем файл, чтобы вернуть все строки
+            // перечитываем файл, чтобы вернуть все строки
             if (currentFilePath_GUA != "")
             {
                 dataGridViewTable_GUA.Rows.Clear();
@@ -864,14 +838,12 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                     dataGridViewTable_GUA.Rows.Add(row);
                 }
             }
-
-            // Если выбрано "Все" — выходим
             if (comboBoxdateofregistration_GUA.SelectedIndex == 0)
             {
                 return;
             }
 
-            // Фильтруем по выбранной дате прописки (столбец 6)
+            // фильтруем по выбранной дате прописки (столбец 6)
             string selected = comboBoxdateofregistration_GUA.SelectedItem.ToString();
 
             for (int i = dataGridViewTable_GUA.Rows.Count - 1; i >= 0; i--)
@@ -1032,7 +1004,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
 
         private void руководствоПользователяToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            // Создаём окно
+            // создаём окно
             Form guide = new Form();
             guide.Text = "Руководство пользователя";
             guide.Size = new Size(600, 500); // окно побольше
@@ -1041,14 +1013,14 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
             guide.MaximizeBox = false;
             guide.MinimizeBox = false;
 
-            // Многострочное поле с прокруткой вместо Label
+            // многострочное поле с прокруткой
             TextBox txt = new TextBox();
             txt.Multiline = true;
             txt.ReadOnly = true;               // только для чтения
             txt.ScrollBars = ScrollBars.Vertical; // появляется полоса прокрутки
             txt.Location = new Point(15, 15);
             txt.Size = new Size(555, 400);
-            txt.Font = new Font("Segoe UI", 10); // шрифт покрупнее
+            txt.Font = new Font("Segoe UI", 10); // шрифт крупнее
 
             txt.Text =
                 "РУКОВОДСТВО ПОЛЬЗОВАТЕЛЯ\r\n\r\n" +
@@ -1089,7 +1061,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
 
         private void button1_Click(object sender, EventArgs e)
         {
-            // Сбрасываем все выпадающие списки на "Все"
+            // сбрасываем все выпадающие списки на "Все"
             comboBoxEntranceNumber_GUA.SelectedIndex = 0;
             comboBoxApartmentNumber_GUA.SelectedIndex = 0;
             comboBoxSquare_GUA.SelectedIndex = 0;
@@ -1132,64 +1104,6 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
 
         }
 
-        private void toolStripButtonDiagramma_GUA_Click(object sender, EventArgs e)
-        {
-            // Считаем количество квартир по подъездам (1..5)
-            int[] counts = new int[6]; // индексы 1..5
-
-            for (int i = 0; i < dataGridViewTable_GUA.Rows.Count; i++)
-            {
-                string entrance = "";
-                if (dataGridViewTable_GUA.Rows[i].Cells[0].Value != null)
-                    entrance = dataGridViewTable_GUA.Rows[i].Cells[0].Value.ToString().Trim();
-
-                int num = 0;
-                if (int.TryParse(entrance, out num) && num >= 1 && num <= 5)
-                    counts[num]++;
-            }
-
-            // Создаём окно с диаграммой
-            Form chartForm = new Form();
-            chartForm.Text = "Диаграмма: квартиры по подъездам";
-            chartForm.Size = new Size(600, 450);
-            chartForm.StartPosition = FormStartPosition.CenterParent;
-
-            PictureBox pic = new PictureBox();
-            pic.Dock = DockStyle.Fill;
-            chartForm.Controls.Add(pic);
-
-            Bitmap bmp = new Bitmap(580, 400);
-            Graphics g = Graphics.FromImage(bmp);
-
-            // Находим максимум для масштаба
-            int maxCount = 1;
-            for (int i = 1; i <= 3; i++)
-                if (counts[i] > maxCount) maxCount = counts[i];
-
-            int x = 50;
-
-            for (int i = 1; i <= 3; i++)
-            {
-                int height = (int)((counts[i] / (double)maxCount) * 300);
-
-                // Рисуем столбик
-                g.FillRectangle(Brushes.SteelBlue, x, 350 - height, 50, height);
-                g.DrawRectangle(Pens.Black, x, 350 - height, 50, height);
-
-                // Подпись подъезда
-                g.DrawString("Подъезд " + i, new Font("Segoe UI", 9), Brushes.Black, x, 355);
-
-                // Число над столбиком
-                g.DrawString(counts[i].ToString(), new Font("Segoe UI", 9), Brushes.Black, x + 15, 350 - height - 15);
-
-                x += 100;
-            }
-
-            pic.Image = bmp;
-
-            chartForm.ShowDialog();
-        }
-
         private void toolStripButtonRascheti_GUA_Click(object sender, EventArgs e)
         {
             if (dataGridViewTable_GUA.Rows.Count == 0)
@@ -1198,7 +1112,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
                 return;
             }
 
-            // Собираем записи из таблицы
+            // собираем записи из таблицы
             List<HousingRecord_GUA> records = new List<HousingRecord_GUA>();
 
             for (int i = 0; i < dataGridViewTable_GUA.Rows.Count; i++)
@@ -1228,7 +1142,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
             double min = service.GetMinTotalArea(records);
             double max = service.GetMaxTotalArea(records);
 
-            // Создаём новое окошко
+            // создаём новое окошко
             Form statForm = new Form();
             statForm.Text = "Статистика по общей площади";
             statForm.Size = new Size(400, 300);
@@ -1237,7 +1151,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
             statForm.MaximizeBox = false;
             statForm.MinimizeBox = false;
 
-            // Текст статистики
+            // текст статистики
             Label lbl = new Label();
             lbl.Text =
                 "Статистика по общей площади:\n\n" +
@@ -1251,7 +1165,7 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
             lbl.Font = new Font("Segoe UI", 11);
             statForm.Controls.Add(lbl);
 
-            // Кнопка OK
+            // кнопка OK
             Button ok = new Button();
             ok.Text = "OK";
             ok.Location = new Point(280, 220);
@@ -1265,6 +1179,45 @@ namespace Tyuiu.GluhovaUA.Sprint7.Project.V7
         private void panelleft_GUA_Paint(object sender, PaintEventArgs e)
         {
 
+        }
+
+        private void toolStripKnopki_GUA_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+
+        }
+
+        private void chartDIAGRAMMA_GUA_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void toolStripButtonDIADRAMMA_GUA_Click(object sender, EventArgs e)
+        {
+            // считаем квартиры по подъездам (не сказано что конкретно считать)
+            int[] counts = new int[6];
+
+            for (int i = 0; i < dataGridViewTable_GUA.Rows.Count; i++)
+            {
+                string entrance = "";
+                if (dataGridViewTable_GUA.Rows[i].Cells[0].Value != null)
+                    entrance = dataGridViewTable_GUA.Rows[i].Cells[0].Value.ToString().Trim();
+
+                int num = 0;
+                if (int.TryParse(entrance, out num) && num >= 1 && num <= 5)
+                    counts[num]++;
+            }
+            var series = chartDIAGRAMMA_GUA.Series[0];
+
+            // очищаем
+            series.Points.Clear();
+
+            // добавляем точки 
+            for (int i = 1; i <= 3; i++)
+            {
+                var dp = new System.Windows.Forms.DataVisualization.Charting.DataPoint();
+                dp.SetValueXY("Подъезд " + i, counts[i]);
+                series.Points.Add(dp);
+            }
         }
     }
 

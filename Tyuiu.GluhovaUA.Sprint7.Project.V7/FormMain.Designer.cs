@@ -30,6 +30,9 @@
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMain));
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             menuStripMenu_GUA = new MenuStrip();
             ToolStripMenuItem = new ToolStripMenuItem();
             открытьCSVToolStripMenuItem = new ToolStripMenuItem();
@@ -47,8 +50,8 @@
             toolStripSeparator2_GUA = new ToolStripSeparator();
             toolStripButtonupdata_GUA = new ToolStripButton();
             toolStripSeparator3_GUA = new ToolStripSeparator();
-            toolStripButtonDiagramma_GUA = new ToolStripButton();
             toolStripButtonRascheti_GUA = new ToolStripButton();
+            toolStripButtonDIADRAMMA_GUA = new ToolStripButton();
             toolTipMarks_GUA = new ToolTip(components);
             buttonSrosit_GUA = new Button();
             dataGridViewTable_GUA = new DataGridView();
@@ -80,6 +83,7 @@
             comboBoxSquare_GUA = new ComboBox();
             lableUsableArea_GUA = new Label();
             comboBoxUsableArea_GUA = new ComboBox();
+            chartDIAGRAMMA_GUA = new System.Windows.Forms.DataVisualization.Charting.Chart();
             menuStripMenu_GUA.SuspendLayout();
             toolStripKnopki_GUA.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewTable_GUA).BeginInit();
@@ -87,6 +91,7 @@
             panelright_GUA.SuspendLayout();
             panelseredina_GUA.SuspendLayout();
             panelleft_GUA.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)chartDIAGRAMMA_GUA).BeginInit();
             SuspendLayout();
             // 
             // menuStripMenu_GUA
@@ -158,12 +163,13 @@
             // 
             toolStripKnopki_GUA.AutoSize = false;
             toolStripKnopki_GUA.ImageScalingSize = new Size(48, 48);
-            toolStripKnopki_GUA.Items.AddRange(new ToolStripItem[] { toolStripSeparator_GUA, toolStripButtonAdd_GUA, toolStripButtonthechange_GUA, toolStripButtondelete_GUA, toolStripSeparator2_GUA, toolStripButtonupdata_GUA, toolStripSeparator3_GUA, toolStripButtonDiagramma_GUA, toolStripButtonRascheti_GUA });
+            toolStripKnopki_GUA.Items.AddRange(new ToolStripItem[] { toolStripSeparator_GUA, toolStripButtonAdd_GUA, toolStripButtonthechange_GUA, toolStripButtondelete_GUA, toolStripSeparator2_GUA, toolStripButtonupdata_GUA, toolStripSeparator3_GUA, toolStripButtonRascheti_GUA, toolStripButtonDIADRAMMA_GUA });
             toolStripKnopki_GUA.Location = new Point(0, 24);
             toolStripKnopki_GUA.Name = "toolStripKnopki_GUA";
             toolStripKnopki_GUA.Size = new Size(894, 49);
             toolStripKnopki_GUA.TabIndex = 1;
             toolStripKnopki_GUA.Text = "toolStrip1";
+            toolStripKnopki_GUA.ItemClicked += toolStripKnopki_GUA_ItemClicked;
             // 
             // toolStripSeparator_GUA
             // 
@@ -228,17 +234,6 @@
             toolStripSeparator3_GUA.Name = "toolStripSeparator3_GUA";
             toolStripSeparator3_GUA.Size = new Size(6, 49);
             // 
-            // toolStripButtonDiagramma_GUA
-            // 
-            toolStripButtonDiagramma_GUA.DisplayStyle = ToolStripItemDisplayStyle.Image;
-            toolStripButtonDiagramma_GUA.Image = (Image)resources.GetObject("toolStripButtonDiagramma_GUA.Image");
-            toolStripButtonDiagramma_GUA.ImageTransparentColor = Color.Magenta;
-            toolStripButtonDiagramma_GUA.Name = "toolStripButtonDiagramma_GUA";
-            toolStripButtonDiagramma_GUA.Size = new Size(52, 46);
-            toolStripButtonDiagramma_GUA.Text = "toolStripButton1";
-            toolStripButtonDiagramma_GUA.ToolTipText = "Диаграмма";
-            toolStripButtonDiagramma_GUA.Click += toolStripButtonDiagramma_GUA_Click;
-            // 
             // toolStripButtonRascheti_GUA
             // 
             toolStripButtonRascheti_GUA.DisplayStyle = ToolStripItemDisplayStyle.Image;
@@ -248,6 +243,17 @@
             toolStripButtonRascheti_GUA.Size = new Size(52, 46);
             toolStripButtonRascheti_GUA.Text = "Статистика:  (количество, сумма, среднее, min, max и т.д.)";
             toolStripButtonRascheti_GUA.Click += toolStripButtonRascheti_GUA_Click;
+            // 
+            // toolStripButtonDIADRAMMA_GUA
+            // 
+            toolStripButtonDIADRAMMA_GUA.DisplayStyle = ToolStripItemDisplayStyle.Image;
+            toolStripButtonDIADRAMMA_GUA.Image = (Image)resources.GetObject("toolStripButtonDIADRAMMA_GUA.Image");
+            toolStripButtonDIADRAMMA_GUA.ImageTransparentColor = Color.Magenta;
+            toolStripButtonDIADRAMMA_GUA.Name = "toolStripButtonDIADRAMMA_GUA";
+            toolStripButtonDIADRAMMA_GUA.Size = new Size(52, 46);
+            toolStripButtonDIADRAMMA_GUA.Text = "toolStripButton1";
+            toolStripButtonDIADRAMMA_GUA.ToolTipText = "Диаграмма";
+            toolStripButtonDIADRAMMA_GUA.Click += toolStripButtonDIADRAMMA_GUA_Click;
             // 
             // buttonSrosit_GUA
             // 
@@ -268,7 +274,7 @@
             dataGridViewTable_GUA.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewTable_GUA.Location = new Point(1, 87);
             dataGridViewTable_GUA.Name = "dataGridViewTable_GUA";
-            dataGridViewTable_GUA.Size = new Size(893, 294);
+            dataGridViewTable_GUA.Size = new Size(580, 294);
             dataGridViewTable_GUA.TabIndex = 2;
             // 
             // textBoxSearch_GUA
@@ -307,7 +313,7 @@
             // 
             // panelright_GUA
             // 
-            panelright_GUA.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            panelright_GUA.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             panelright_GUA.Controls.Add(labelNumberofChildren_GUA);
             panelright_GUA.Controls.Add(comboBoxNumberofChildren_GUA);
             panelright_GUA.Controls.Add(buttonSrosit_GUA);
@@ -332,7 +338,7 @@
             // 
             // comboBoxNumberofChildren_GUA
             // 
-            comboBoxNumberofChildren_GUA.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            comboBoxNumberofChildren_GUA.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             comboBoxNumberofChildren_GUA.FormattingEnabled = true;
             comboBoxNumberofChildren_GUA.Location = new Point(169, 44);
             comboBoxNumberofChildren_GUA.Name = "comboBoxNumberofChildren_GUA";
@@ -362,7 +368,7 @@
             // 
             // comboBoxNote_GUA
             // 
-            comboBoxNote_GUA.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            comboBoxNote_GUA.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             comboBoxNote_GUA.FormattingEnabled = true;
             comboBoxNote_GUA.Location = new Point(142, 99);
             comboBoxNote_GUA.Name = "comboBoxNote_GUA";
@@ -372,7 +378,7 @@
             // 
             // comboBoxDebt_GUA
             // 
-            comboBoxDebt_GUA.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            comboBoxDebt_GUA.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             comboBoxDebt_GUA.FormattingEnabled = true;
             comboBoxDebt_GUA.Location = new Point(157, 72);
             comboBoxDebt_GUA.Name = "comboBoxDebt_GUA";
@@ -382,7 +388,6 @@
             // 
             // panelseredina_GUA
             // 
-            panelseredina_GUA.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             panelseredina_GUA.Controls.Add(labelthenumberofrooms_GUA);
             panelseredina_GUA.Controls.Add(comboBoxthenumberofrooms_GUA);
             panelseredina_GUA.Controls.Add(comboBoxsurname_GUA);
@@ -408,7 +413,7 @@
             // 
             // comboBoxthenumberofrooms_GUA
             // 
-            comboBoxthenumberofrooms_GUA.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            comboBoxthenumberofrooms_GUA.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             comboBoxthenumberofrooms_GUA.FormattingEnabled = true;
             comboBoxthenumberofrooms_GUA.Location = new Point(140, 41);
             comboBoxthenumberofrooms_GUA.Name = "comboBoxthenumberofrooms_GUA";
@@ -418,7 +423,7 @@
             // 
             // comboBoxsurname_GUA
             // 
-            comboBoxsurname_GUA.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            comboBoxsurname_GUA.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             comboBoxsurname_GUA.FormattingEnabled = true;
             comboBoxsurname_GUA.Location = new Point(83, 70);
             comboBoxsurname_GUA.Name = "comboBoxsurname_GUA";
@@ -450,7 +455,7 @@
             // 
             // comboBoxdateofregistration_GUA
             // 
-            comboBoxdateofregistration_GUA.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            comboBoxdateofregistration_GUA.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             comboBoxdateofregistration_GUA.FormattingEnabled = true;
             comboBoxdateofregistration_GUA.Location = new Point(114, 97);
             comboBoxdateofregistration_GUA.Name = "comboBoxdateofregistration_GUA";
@@ -470,7 +475,7 @@
             // 
             // comboBoxNumberofFamilyMembers_GUA
             // 
-            comboBoxNumberofFamilyMembers_GUA.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            comboBoxNumberofFamilyMembers_GUA.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             comboBoxNumberofFamilyMembers_GUA.FormattingEnabled = true;
             comboBoxNumberofFamilyMembers_GUA.Location = new Point(171, 127);
             comboBoxNumberofFamilyMembers_GUA.Name = "comboBoxNumberofFamilyMembers_GUA";
@@ -579,12 +584,32 @@
             comboBoxUsableArea_GUA.TabIndex = 9;
             comboBoxUsableArea_GUA.SelectedIndexChanged += comboBoxUsableArea_GUA_SelectedIndexChanged;
             // 
+            // chartDIAGRAMMA_GUA
+            // 
+            chartDIAGRAMMA_GUA.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            chartArea1.Name = "ChartArea1";
+            chartDIAGRAMMA_GUA.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            chartDIAGRAMMA_GUA.Legends.Add(legend1);
+            chartDIAGRAMMA_GUA.Location = new Point(611, 87);
+            chartDIAGRAMMA_GUA.Name = "chartDIAGRAMMA_GUA";
+            series1.ChartArea = "ChartArea1";
+            series1.IsXValueIndexed = true;
+            series1.Legend = "Legend1";
+            series1.Name = "Series1";
+            chartDIAGRAMMA_GUA.Series.Add(series1);
+            chartDIAGRAMMA_GUA.Size = new Size(280, 294);
+            chartDIAGRAMMA_GUA.TabIndex = 4;
+            chartDIAGRAMMA_GUA.Text = "chart1";
+            chartDIAGRAMMA_GUA.Click += chartDIAGRAMMA_GUA_Click;
+            // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(192, 192, 255);
             ClientSize = new Size(894, 571);
+            Controls.Add(chartDIAGRAMMA_GUA);
             Controls.Add(groupBoxSearch_GUA);
             Controls.Add(dataGridViewTable_GUA);
             Controls.Add(toolStripKnopki_GUA);
@@ -606,6 +631,7 @@
             panelseredina_GUA.PerformLayout();
             panelleft_GUA.ResumeLayout(false);
             panelleft_GUA.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)chartDIAGRAMMA_GUA).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -657,10 +683,11 @@
         private Label labelNote_GUA;
         private ComboBox comboBoxDebt_GUA;
         private Button buttonSrosit_GUA;
-        private ToolStripButton toolStripButtonDiagramma_GUA;
         private ToolStripButton toolStripButtonRascheti_GUA;
         private Panel panelleft_GUA;
         private Panel panelright_GUA;
         private Panel panelseredina_GUA;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartDIAGRAMMA_GUA;
+        private ToolStripButton toolStripButtonDIADRAMMA_GUA;
     }
 }
