@@ -11,6 +11,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tyuiu.GluhovaUA.Sprint7.Pro
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tyuiu.GluhovaUA.Sprint7.Project.V7", "Tyuiu.GluhovaUA.Sprint7.Project.V7\Tyuiu.GluhovaUA.Sprint7.Project.V7.csproj", "{5D40AFD8-1287-431E-8A2B-68541A27CBAB}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Files", "Files", "{3195F02C-BE9C-44E9-8FB4-964E8EC497D3}"
+	ProjectSection(SolutionItems) = preProject
+		data1.csv = data1.csv
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -37,6 +42,7 @@ Global
 		{94000007-2182-0F19-E05F-F401A0AAC88F} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{B01C968C-6F2B-F801-03EA-C9D52CE6DA83} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{5D40AFD8-1287-431E-8A2B-68541A27CBAB} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{3195F02C-BE9C-44E9-8FB4-964E8EC497D3} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {4722FF4D-4EE4-408A-8C2E-C3A21EC546D1}
